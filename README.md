@@ -112,3 +112,4 @@ The ALB and RDS accrue charges beyond the free-tier hours if left running, so de
 - The DB password is rendered into the launch template `user_data` (visible to anyone with `ec2:DescribeLaunchTemplateVersions`). For a production system, store it in SSM Parameter Store or Secrets Manager and fetch it at boot.
 - The ALB serves HTTP only; add an ACM certificate and an HTTPS listener for real traffic.
 - Single-AZ RDS keeps it free-tier; enable Multi-AZ for production.
+Built as a DevOps portfolio project.
