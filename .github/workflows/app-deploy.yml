@@ -1,0 +1,56 @@
+name: App Deploy
+
+on:
+  push:
+    branches: [main]
+    paths: ["app/**", ".github/workflows/app-deploy.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: app-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION || 'ap-south-1' }}
+  ASG_NAME: ${{ vars.PROJECT_NAME || 'stratastack' }}-asg
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      # New instances re-clone the repo in user_data, so a rolling refresh ships the new code.
+      # MaxHealthyPercentage=200 lets the replacement launch before the old instance is
+      # terminated, even with desired capacity 1 (zero downtime).
+      - name: Start instance refresh
+        id: refresh
+        run: |
+          id=$(aws autoscaling start-instance-refresh \
+            --auto-scaling-group-name "$ASG_NAME" \
+            --preferences '{"MinHealthyPercentage":100,"MaxHealthyPercentage":200,"InstanceWarmup":120}' \
+            --query InstanceRefreshId --output text)
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+
+      - name: Wait for refresh to finish
+        run: |
+          for i in $(seq 1 60); do
+            status=$(aws autoscaling describe-instance-refreshes \
+              --auto-scaling-group-name "$ASG_NAME" \
+              --instance-refresh-ids "${{ steps.refresh.outputs.id }}" \
+              --query 'InstanceRefreshes[0].Status' --output text)
+            echo "Status: $status"
+            case "$status" in
+              Successful) exit 0 ;;
+              Failed|Cancelled|Cancelling|RollbackInProgress|RollbackFailed|RollbackSuccessful) exit 1 ;;
+            esac
+            sleep 30
+          done
+          echo "Timed out waiting for refresh" && exit 1
