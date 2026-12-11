@@ -63,9 +63,22 @@ Captured from the live deployment in `eu-north-1`.
 ![Security groups](docs/images/07-security-groups.png)
 ![App security group](docs/images/07b-app-sg-details.png)
 
+**API tests:** `/health`, `POST /items` and `GET /items` against the live ALB, exercising all three tiers end to end.
+
+![curl tests](docs/images/09-curl-tests.png)
+
 **CI/CD:** the Terraform pipeline (fmt, init, validate, plan, apply) running green in GitHub Actions.
 
 ![Infra Deploy pipeline](docs/images/08-github-actions-infra.png)
+
+**Zero-downtime application deploys:** pushing a change under `app/` triggers an Auto Scaling Group instance refresh. A replacement instance launches and passes health checks before the old one is removed.
+
+![App Deploy pipeline](docs/images/11-github-actions-app-deploy.png)
+![ASG instance refresh](docs/images/12-asg-instance-refresh.png)
+
+A health-check poller running every 5 seconds during the rollout shows the version flipping from `1.1.0` to `1.2.0` with no failed requests:
+
+![Zero-downtime watcher](docs/images/10-zero-downtime-watcher.png)
 
 ## Repository layout
 
