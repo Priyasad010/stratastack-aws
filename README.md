@@ -32,6 +32,41 @@ Internet
 - **IMDSv2 only**, encrypted storage, and no hardcoded secrets (`sensitive` Terraform variables; GitHub Secrets in CI).
 - **Zero-downtime deploys.** An ASG instance refresh (100% min healthy, up to 200%) launches the replacement before removing the old instance.
 
+### Architecture diagram
+
+![StrataStack architecture](docs/architecture.svg)
+
+## Screenshots
+
+Captured from the live deployment in `eu-north-1`.
+
+**Network (VPC resource map):** 2 public subnets, 2 private DB subnets, Internet Gateway, route tables.
+
+![VPC resource map](docs/images/01-vpc-resource-map.png)
+
+**Compute tier:** EC2 instance launched by the Auto Scaling Group (min 1 / desired 1 / max 2).
+
+![EC2 instance](docs/images/02-ec2-instance.png)
+![Auto Scaling Group](docs/images/06-auto-scaling-group.png)
+
+**Entry tier:** Application Load Balancer, with the instance passing the `/health` check.
+
+![Application Load Balancer](docs/images/03-load-balancer.png)
+![Healthy target](docs/images/04-target-group-healthy.png)
+
+**Database tier:** RDS PostgreSQL in private subnets, `Publicly accessible: No`.
+
+![RDS](docs/images/05-rds-database.png)
+
+**Chained security groups:** the app tier only accepts port 3000 from the ALB security group.
+
+![Security groups](docs/images/07-security-groups.png)
+![App security group](docs/images/07b-app-sg-details.png)
+
+**CI/CD:** the Terraform pipeline (fmt, init, validate, plan, apply) running green in GitHub Actions.
+
+![Infra Deploy pipeline](docs/images/08-github-actions-infra.png)
+
 ## Repository layout
 
 ```
