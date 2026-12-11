@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StrataStack infographic</title>
+<style>
+  :root{
+    --bg:#070b16; --panel:#0e1526; --panel2:#111b30; --line:#1f2c47;
+    --text:#e8eefc; --muted:#8fa0c4; --orange:#ff9900; --cyan:#22d3ee; --green:#34d399; --purple:#a78bfa; --red:#fb7185;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1080px;height:1350px;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .canvas{position:relative;width:1080px;height:1350px;overflow:hidden;padding:30px 48px 28px;
+    background:
+      radial-gradient(900px 500px at 85% -5%, rgba(255,153,0,.16), transparent 60%),
+      radial-gradient(800px 520px at -10% 30%, rgba(34,211,238,.10), transparent 60%),
+      radial-gradient(900px 600px at 110% 95%, rgba(167,139,250,.12), transparent 60%),
+      var(--bg);}
+  .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.2));}
+  .content{position:relative;height:100%;display:flex;flex-direction:column;gap:11px}
+
+  .top{display:flex;justify-content:space-between;align-items:center}
+  .tag{font-size:13px;letter-spacing:.18em;font-weight:700;color:var(--orange);background:rgba(255,153,0,.10);border:1px solid rgba(255,153,0,.35);padding:7px 14px;border-radius:999px}
+  .handle{font-size:15px;color:var(--muted);font-weight:600}
+  h1{font-size:60px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-top:4px;
+     background:linear-gradient(90deg,#fff 0%,#ffd9a0 40%,var(--orange) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:19px;color:#b9c6e4;line-height:1.3;margin-top:0}
+  .sub b{color:#fff;font-weight:700}
+  .chips{display:flex;gap:10px;margin-top:4px}
+  .chip{font-size:15px;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
+  .chip.o{color:var(--orange);border-color:rgba(255,153,0,.4)} .chip.c{color:var(--cyan);border-color:rgba(34,211,238,.4)} .chip.g{color:var(--green);border-color:rgba(52,211,153,.4)}
+
+  .panel{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:11px 18px 12px;position:relative}
+  .label{font-size:12px;letter-spacing:.2em;font-weight:800;color:var(--muted);text-transform:uppercase;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+  .label i{display:inline-block;width:8px;height:8px;border-radius:50%}
+  svg text{font-family:"Segoe UI",system-ui,Arial,sans-serif}
+
+  /* pipeline */
+  .flow{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .node{font-size:15px;font-weight:700;padding:8px 14px;border-radius:10px;background:#0b1324;border:1px solid var(--line);white-space:nowrap}
+  .node.hl{border-color:rgba(255,153,0,.6);color:var(--orange);background:rgba(255,153,0,.08)}
+  .arr{color:var(--muted);font-weight:800}
+  .lanes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .lane{border-radius:12px;padding:10px 14px;border:1px solid var(--line);background:#0b1324}
+  .lane .p{font-family:"Cascadia Mono",Consolas,monospace;font-size:14px;font-weight:700}
+  .lane .d{font-size:14px;color:#b9c6e4;margin-top:3px;line-height:1.3}
+  .lane.a{border-color:rgba(34,211,238,.35)} .lane.a .p{color:var(--cyan)}
+  .lane.b{border-color:rgba(52,211,153,.35)} .lane.b .p{color:var(--green)}
+
+  /* proof */
+  .proof{display:grid;grid-template-columns:1.25fr 1fr;gap:14px;align-items:stretch}
+  .term{background:#060a13;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .term .bar{display:flex;gap:6px;padding:8px 12px;background:#0b1324;border-bottom:1px solid var(--line);align-items:center}
+  .term .bar span{width:10px;height:10px;border-radius:50%}
+  .term .bar em{font-style:normal;margin-left:8px;font-size:12px;color:var(--muted);font-family:"Cascadia Mono",Consolas,monospace}
+  .term pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:14px;line-height:1.45;padding:8px 14px;color:#cdd8f2}
+  .term .k{color:var(--muted)} .term .ok{color:#86efac} .term .new{color:#fff;background:rgba(52,211,153,.18);border-radius:4px;padding:0 4px}
+  .term .note{color:var(--green);font-weight:700}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat{background:#0b1324;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;justify-content:center}
+  .stat b{font-size:32px;line-height:1;font-weight:800;letter-spacing:-.02em}
+  .stat span{font-size:13px;color:var(--muted);margin-top:4px;font-weight:600}
+
+  /* cards */
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:9px 14px}
+  .card .t{font-size:15px;font-weight:800;margin-bottom:4px}
+  .card .s{font-size:13px;color:#a9b8d9;line-height:1.35}
+
+  /* lessons */
+  .lessons{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .lesson{background:#0b1324;border:1px solid var(--line);border-radius:12px;padding:8px 13px;position:relative}
+  .lesson .n{font-size:12px;font-weight:800;color:var(--orange);letter-spacing:.12em}
+  .lesson .h{font-size:15px;font-weight:800;margin:3px 0}
+  .lesson .b{font-size:12.5px;color:#a9b8d9;line-height:1.38}
+
+  /* footer */
+  .foot{margin-top:auto;display:flex;align-items:center;gap:18px;background:linear-gradient(90deg,rgba(255,153,0,.14),rgba(34,211,238,.08));border:1px solid rgba(255,153,0,.35);border-radius:18px;padding:10px 18px}
+  .qr{width:92px;height:92px;background:#fff;border-radius:10px;padding:6px;flex:none}
+  .qr svg{width:100%;height:100%;display:block}
+  .foot .l1{font-size:13px;letter-spacing:.18em;color:var(--orange);font-weight:800}
+  .foot .l2{font-family:"Cascadia Mono",Consolas,monospace;font-size:22px;font-weight:700;margin:3px 0 4px}
+  .foot .l3{font-size:14px;color:#b9c6e4}
+  .foot .l3 b{color:#fff}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="grid"></div>
+  <div class="content">
+
+    <div class="top">
+      <div class="tag">DEVOPS PORTFOLIO PROJECT</div>
+      <div class="handle">github.com/Priyasad010</div>
+    </div>
+
+    <div>
+      <h1>3-Tier AWS Deployment</h1>
+      <div class="sub"><b>Terraform</b> · <b>GitHub Actions</b> · <b>Node.js</b> · <b>PostgreSQL</b> — built, shipped and torn down with code.</div>
+      <div class="chips" style="margin-top:8px">
+        <div class="chip o">Free-Tier sized</div>
+        <div class="chip c">Zero-downtime deploys</div>
+        <div class="chip g">100% Infrastructure as Code</div>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="panel">
+      <div class="label"><i style="background:var(--orange)"></i>Architecture · eu-north-1</div>
+      <svg viewBox="0 10 984 340" width="942" height="326" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8fa0c4"/></marker>
+          <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ff9900"/></marker>
+          <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff9900" stop-opacity=".30"/><stop offset="1" stop-color="#ff9900" stop-opacity=".08"/></linearGradient>
+          <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity=".28"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".07"/></linearGradient>
+          <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa" stop-opacity=".32"/><stop offset="1" stop-color="#a78bfa" stop-opacity=".08"/></linearGradient>
+        </defs>
+
+        <!-- users -->
+        <circle cx="40" cy="184" r="26" fill="#0b1324" stroke="#8fa0c4" stroke-width="1.5"/>
+        <circle cx="40" cy="176" r="7" fill="none" stroke="#e8eefc" stroke-width="2"/>
+        <path d="M26 198 q14 -16 28 0" fill="none" stroke="#e8eefc" stroke-width="2" stroke-linecap="round"/>
+        <text x="40" y="228" text-anchor="middle" font-size="13" font-weight="700" fill="#b9c6e4">Users</text>
+        <line x1="67" y1="184" x2="100" y2="184" stroke="#ff9900" stroke-width="2.2" marker-end="url(#ao)"/>
+        <text x="84" y="173" text-anchor="middle" font-size="11" font-weight="700" fill="#ff9900">HTTP</text>
+
+        <!-- VPC -->
+        <rect x="92" y="16" width="884" height="332" rx="16" fill="rgba(52,211,153,.03)" stroke="#34d399" stroke-opacity=".55" stroke-width="1.6"/>
+        <text x="108" y="38" font-size="13" font-weight="800" fill="#34d399" letter-spacing=".08em">VPC 10.0.0.0/16</text>
+
+        <!-- IGW -->
+        <rect x="102" y="158" width="46" height="52" rx="10" fill="#0b1324" stroke="#34d399" stroke-width="1.6"/>
+        <text x="125" y="181" text-anchor="middle" font-size="12" font-weight="800" fill="#34d399">IGW</text>
+        <text x="125" y="196" text-anchor="middle" font-size="9" fill="#8fa0c4">gateway</text>
+        <line x1="148" y1="184" x2="178" y2="184" stroke="#ff9900" stroke-width="2.2" marker-end="url(#ao)"/>
+
+        <!-- Public zone -->
+        <rect x="160" y="50" width="530" height="262" rx="14" fill="rgba(34,211,238,.035)" stroke="#22d3ee" stroke-opacity=".35" stroke-dasharray="6 5"/>
+        <text x="176" y="70" font-size="11.5" font-weight="800" fill="#22d3ee" letter-spacing=".1em">PUBLIC SUBNETS · AZ-A + AZ-B</text>
+        <!-- Private zone -->
+        <rect x="706" y="50" width="256" height="262" rx="14" fill="rgba(167,139,250,.05)" stroke="#a78bfa" stroke-opacity=".5" stroke-dasharray="6 5"/>
+        <text x="722" y="70" font-size="11.5" font-weight="800" fill="#a78bfa" letter-spacing=".1em">PRIVATE DB SUBNETS</text>
+
+        <!-- ALB -->
+        <rect x="180" y="92" width="170" height="200" rx="14" fill="url(#gA)" stroke="#ff9900" stroke-width="2"/>
+        <text x="265" y="170" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd9a0">Application</text>
+        <text x="265" y="190" text-anchor="middle" font-size="16" font-weight="800" fill="#ffd9a0">Load Balancer</text>
+        <text x="265" y="214" text-anchor="middle" font-size="12" fill="#e8c28a">listener :80 · multi-AZ</text>
+        <text x="265" y="231" text-anchor="middle" font-size="12" fill="#e8c28a">health check /health</text>
+        <text x="265" y="124" text-anchor="middle" font-size="11" font-weight="800" fill="#ff9900" letter-spacing=".12em">TIER 1</text>
+
+        <!-- ASG -->
+        <rect x="396" y="82" width="270" height="222" rx="14" fill="none" stroke="#22d3ee" stroke-opacity=".7" stroke-width="1.5" stroke-dasharray="7 5"/>
+        <text x="410" y="100" font-size="11" font-weight="800" fill="#22d3ee" letter-spacing=".06em">AUTO SCALING GROUP · min 1 · max 2</text>
+        <rect x="412" y="112" width="238" height="82" rx="12" fill="url(#gB)" stroke="#22d3ee" stroke-width="2"/>
+        <text x="531" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#bff3fb">EC2 t3.micro · running</text>
+        <text x="531" y="160" text-anchor="middle" font-size="12" fill="#9fdcea">Amazon Linux 2023 · Node.js + PM2</text>
+        <text x="531" y="178" text-anchor="middle" font-size="12" fill="#9fdcea">:3000 · SSM-managed</text>
+        <rect x="412" y="206" width="238" height="82" rx="12" fill="rgba(34,211,238,.04)" stroke="#22d3ee" stroke-opacity=".55" stroke-dasharray="5 4"/>
+        <text x="531" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#6fb8c6">EC2 · scale-out / refresh</text>
+        <text x="531" y="256" text-anchor="middle" font-size="12" fill="#5f98a4">replacement launches first,</text>
+        <text x="531" y="272" text-anchor="middle" font-size="12" fill="#5f98a4">old one drains → zero downtime</text>
+        <text x="531" y="100" font-size="1" fill="none"> </text>
+
+        <!-- RDS -->
+        <text x="834" y="104" text-anchor="middle" font-size="11" font-weight="800" fill="#a78bfa" letter-spacing=".12em">TIER 3</text>
+        <rect x="724" y="112" width="220" height="82" rx="12" fill="url(#gC)" stroke="#a78bfa" stroke-width="2"/>
+        <text x="834" y="140" text-anchor="middle" font-size="15" font-weight="800" fill="#e2d8ff">RDS PostgreSQL 16</text>
+        <text x="834" y="160" text-anchor="middle" font-size="12" fill="#c4b5fd">db.t3.micro · 20 GB gp2</text>
+        <text x="834" y="178" text-anchor="middle" font-size="12" fill="#c4b5fd">encrypted · publicly_accessible=false</text>
+        <rect x="724" y="206" width="220" height="82" rx="12" fill="rgba(167,139,250,.04)" stroke="#a78bfa" stroke-opacity=".5" stroke-dasharray="5 4"/>
+        <text x="834" y="240" text-anchor="middle" font-size="14" font-weight="700" fill="#8f82c9">DB subnet group</text>
+        <text x="834" y="260" text-anchor="middle" font-size="12" fill="#7b70ab">second AZ · no route to internet</text>
+
+        <!-- tier 2 label -->
+        <text x="531" y="75" text-anchor="middle" font-size="11" font-weight="800" fill="#22d3ee" letter-spacing=".12em">TIER 2</text>
+
+        <!-- arrows -->
+        <line x1="350" y1="152" x2="410" y2="152" stroke="#8fa0c4" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="380" y="144" text-anchor="middle" font-size="11" font-weight="700" fill="#b9c6e4">:3000</text>
+        <line x1="350" y1="246" x2="410" y2="246" stroke="#8fa0c4" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ah)"/>
+        <line x1="650" y1="153" x2="722" y2="153" stroke="#8fa0c4" stroke-width="2" marker-end="url(#ah)"/>
+        <text x="686" y="145" text-anchor="middle" font-size="11" font-weight="700" fill="#b9c6e4">:5432</text>
+
+        <!-- SG chain -->
+        <g transform="translate(160,336)">
+          <text x="0" y="3" font-size="10.5" font-weight="800" fill="#8fa0c4" letter-spacing=".1em">SECURITY GROUP CHAIN</text>
+        </g>
+        <g font-size="12" font-weight="800">
+          <rect x="332" y="324" width="92" height="22" rx="11" fill="rgba(255,153,0,.14)" stroke="#ff9900"/><text x="378" y="339" text-anchor="middle" fill="#ffb84d">alb_sg</text>
+          <line x1="426" y1="335" x2="452" y2="335" stroke="#8fa0c4" stroke-width="1.6" marker-end="url(#ah)"/>
+          <rect x="456" y="324" width="92" height="22" rx="11" fill="rgba(34,211,238,.14)" stroke="#22d3ee"/><text x="502" y="339" text-anchor="middle" fill="#67e8f9">app_sg</text>
+          <line x1="550" y1="335" x2="576" y2="335" stroke="#8fa0c4" stroke-width="1.6" marker-end="url(#ah)"/>
+          <rect x="580" y="324" width="92" height="22" rx="11" fill="rgba(167,139,250,.16)" stroke="#a78bfa"/><text x="626" y="339" text-anchor="middle" fill="#c4b5fd">db_sg</text>
+        </g>
+      </svg>
+    </div>
+
+    <!-- PIPELINE -->
+    <div class="panel">
+      <div class="label"><i style="background:var(--cyan)"></i>CI/CD · every change ships through Git</div>
+      <div class="flow">
+        <div class="node">dev branch</div><div class="arr">→</div>
+        <div class="node">Pull Request</div><div class="arr">→</div>
+        <div class="node">merge to main</div><div class="arr">→</div>
+        <div class="node hl">GitHub Actions</div>
+      </div>
+      <div class="lanes">
+        <div class="lane a"><div class="p">terraform/**</div><div class="d">fmt → validate → plan → apply · S3 state + DynamoDB lock</div></div>
+        <div class="lane b"><div class="p">app/**</div><div class="d">rolling ASG instance refresh · no SSH keys</div></div>
+      </div>
+    </div>
+
+    <!-- PROOF -->
+    <div class="proof">
+      <div class="term">
+        <div class="bar"><span style="background:#fb7185"></span><span style="background:#fbbf24"></span><span style="background:#34d399"></span><em>health poller · every 5 s during rollout</em></div>
+<pre><span class="k">17:03:01</span>  <span class="ok">{"status":"healthy","version":"1.1.0"}</span>
+<span class="k">17:03:07</span>  <span class="ok">{"status":"healthy","version":"1.1.0"}</span>
+<span class="k">17:03:13</span>  <span class="ok">{"status":"healthy","version":"1.1.0"}</span>
+<span class="k">17:03:18</span>  <span class="ok">{"status":"healthy","version":"1.1.0"}</span>
+<span class="k">17:03:24</span>  <span class="new">{"status":"healthy","version":"1.2.0"}</span>
+<span class="note"># rolled to the new version · 0 failed requests</span></pre>
+      </div>
+      <div class="stats">
+        <div class="stat"><b style="color:var(--orange)">30</b><span>AWS resources as code</span></div>
+        <div class="stat"><b style="color:var(--cyan)">2</b><span>automated pipelines</span></div>
+        <div class="stat"><b style="color:var(--green)">0</b><span>failed requests in rollout</span></div>
+        <div class="stat"><b style="color:var(--purple)">1</b><span>command to tear it all down</span></div>
+      </div>
+    </div>
+
+    <!-- DESIGN CARDS -->
+    <div class="cards">
+      <div class="card"><div class="t" style="color:var(--orange)">No NAT Gateway</div><div class="s">Saves ~$32/month. Chained security groups do the isolating.</div></div>
+      <div class="card"><div class="t" style="color:var(--cyan)">Least privilege</div><div class="s">Only the ALB reaches the app; only the app reaches the DB.</div></div>
+      <div class="card"><div class="t" style="color:var(--purple)">Private database</div><div class="s">No public access, encrypted, secrets kept out of code.</div></div>
+      <div class="card"><div class="t" style="color:var(--green)">Keyless access</div><div class="s">SSM Session Manager and IMDSv2. No SSH keys.</div></div>
+    </div>
+
+    <!-- LESSONS -->
+    <div class="panel" style="padding-bottom:10px">
+      <div class="label" style="margin-bottom:6px"><i style="background:var(--red)"></i>What broke, and what it taught me</div>
+      <div class="lessons">
+        <div class="lesson"><div class="n">01</div><div class="h">Admin ≠ allowed</div><div class="b">An Org SCP blocked S3 and EC2 even for admins. Proved it, then switched accounts.</div></div>
+        <div class="lesson"><div class="n">02</div><div class="h">Fresh account, failed apply</div><div class="b">The ASG service role hadn't propagated. Remote state made the re-run safe.</div></div>
+        <div class="lesson"><div class="n">03</div><div class="h">Bug was the client</div><div class="b">PowerShell mangled my JSON quotes, so my own API looked broken.</div></div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="foot">
+      <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#0b1220" d="M0 0.5h7m3 0h1m1 0h3m2 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m2 0h3m1 0h5m4 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m5 0h3m3 0h1m1 0h1m3 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h2m2 0h1m5 0h1m2 0h1M0 8.5h1m1 0h5m2 0h2m2 0h1m1 0h3m2 0h1m5 0h5M1 9.5h3m3 0h1m1 0h1m9 0h3m1 0h1m2 0h2m1 0h4M1 10.5h1m1 0h4m2 0h2m1 0h1m2 0h1m2 0h1m5 0h2m2 0h1m1 0h2M0 11.5h4m3 0h2m3 0h1m1 0h2m5 0h2m1 0h1m3 0h3M0 12.5h1m4 0h2m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m2 0h2m1 0h1M2 13.5h4m1 0h3m2 0h6m2 0h1m2 0h1m2 0h1m3 0h3M2 14.5h1m2 0h2m2 0h1m1 0h1m1 0h2m3 0h2m2 0h1m2 0h2m1 0h1m2 0h1M2 15.5h4m2 0h1m3 0h1m1 0h1m1 0h1m2 0h3m3 0h3m1 0h2M0 16.5h1m1 0h1m3 0h3m2 0h3m2 0h2m1 0h2m1 0h4m1 0h2m3 0h1M0 17.5h1m12 0h1m3 0h2m1 0h1m2 0h1m2 0h2m1 0h4M6 18.5h1m2 0h2m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2M1 19.5h3m1 0h1m2 0h4m1 0h1m1 0h6m4 0h1m1 0h6M1 20.5h1m1 0h6m2 0h1m1 0h4m2 0h4m1 0h2m2 0h2M0 21.5h3m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1M0 22.5h1m2 0h1m1 0h3m4 0h1m2 0h2m1 0h1m1 0h1m4 0h1m3 0h3M0 23.5h1m1 0h2m1 0h1m3 0h2m1 0h4m5 0h7m1 0h2m1 0h1M0 24.5h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m4 0h8m1 0h2M8 25.5h1m1 0h3m3 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h3M0 26.5h7m3 0h4m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h3m2 0h3m4 0h5m3 0h5M0 28.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m1 0h1m6 0h2m3 0h1m1 0h4m2 0h3m1 0h1M0 30.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m2 0h1m3 0h2m2 0h1M0 31.5h1m5 0h1m2 0h2m1 0h3m1 0h1m2 0h4m5 0h3M0 32.5h7m1 0h2m2 0h3m2 0h1m1 0h1m2 0h6m3 0h1"/></svg>
+</div>
+      <div>
+        <div class="l1">SOURCE CODE · TERRAFORM · WORKFLOWS</div>
+        <div class="l2">github.com/Priyasad010/stratastack-aws</div>
+        <div class="l3">Next up: <b>GitHub OIDC</b> · <b>HTTPS with ACM</b> · <b>Secrets Manager</b></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
+
