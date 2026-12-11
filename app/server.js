@@ -23,7 +23,7 @@ const app = express();
 app.use(express.json());
 
 // ALB health check: must not depend on the DB so a DB blip doesn't flap targets.
-app.get('/health', (_req, res) => res.status(200).json({ status: 'healthy', version: '1.1.0' }));
+app.get('/health', (_req, res) => res.status(200).json({ status: 'healthy', version: '1.2.0' }));
 
 app.get('/items', async (_req, res) => {
   try {
