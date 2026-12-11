@@ -52,8 +52,8 @@ terraform/          VPC, security groups, RDS, ALB, launch template + ASG
 ### 1. Bootstrap remote state (once)
 
 ```bash
-aws s3api create-bucket --bucket tf-state-3tier-YOURNAME --region ap-south-1 \
-  --create-bucket-configuration LocationConstraint=ap-south-1
+aws s3api create-bucket --bucket tf-state-3tier-YOURNAME --region eu-north-1 \
+  --create-bucket-configuration LocationConstraint=eu-north-1
 aws s3api put-bucket-versioning --bucket tf-state-3tier-YOURNAME \
   --versioning-configuration Status=Enabled
 aws dynamodb create-table --table-name terraform-state-lock \
@@ -81,7 +81,7 @@ The first boot takes a few minutes. Outputs: `alb_dns_name`, `rds_endpoint`, `as
 ### 3. Enable CI/CD
 
 Repository **Secrets**: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `DB_USERNAME`, `DB_PASSWORD`.
-Optional repository **Variables**: `AWS_REGION` (default `ap-south-1`), `PROJECT_NAME` (default `stratastack`).
+Optional repository **Variables**: `AWS_REGION` (default `eu-north-1`), `PROJECT_NAME` (default `stratastack`).
 
 - `infra-deploy.yml`: on push to `main` touching `terraform/**`: fmt check → init → validate → plan → apply.
 - `app-deploy.yml`: on push to `main` touching `app/**`: `aws autoscaling start-instance-refresh`, then waits for completion.
