@@ -8,14 +8,14 @@ terraform {
     }
   }
 
-  # Remote state: bootstrap the bucket + table manually (see README), then uncomment.
-  # backend "s3" {
-  #   bucket         = "tf-state-3tier-yourname"
-  #   key            = "stratastack/terraform.tfstate"
-  #   region         = "ap-south-1"
-  #   dynamodb_table = "terraform-state-lock"
-  #   encrypt        = true
-  # }
+  # Remote state: the bucket and lock table were bootstrapped manually (see README).
+  backend "s3" {
+    bucket         = "tf-state-3tier-213573874687"
+    key            = "stratastack/terraform.tfstate"
+    region         = "eu-north-1"
+    dynamodb_table = "terraform-state-lock"
+    encrypt        = true
+  }
 }
 
 provider "aws" {
