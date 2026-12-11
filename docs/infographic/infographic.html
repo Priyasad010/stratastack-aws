@@ -10,21 +10,21 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{width:1080px;height:1350px;background:var(--bg);color:var(--text);font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-  .canvas{position:relative;width:1080px;height:1350px;overflow:hidden;padding:30px 48px 28px;
+  .canvas{position:relative;width:1080px;height:1350px;overflow:hidden;padding:40px 48px 32px;
     background:
       radial-gradient(900px 500px at 85% -5%, rgba(255,153,0,.16), transparent 60%),
       radial-gradient(800px 520px at -10% 30%, rgba(34,211,238,.10), transparent 60%),
       radial-gradient(900px 600px at 110% 95%, rgba(167,139,250,.12), transparent 60%),
       var(--bg);}
   .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.2));}
-  .content{position:relative;height:100%;display:flex;flex-direction:column;gap:11px}
+  .content{position:relative;height:100%;display:flex;flex-direction:column;gap:13px}
 
   .top{display:flex;justify-content:space-between;align-items:center}
   .tag{font-size:13px;letter-spacing:.18em;font-weight:700;color:var(--orange);background:rgba(255,153,0,.10);border:1px solid rgba(255,153,0,.35);padding:7px 14px;border-radius:999px}
   .handle{font-size:15px;color:var(--muted);font-weight:600}
-  h1{font-size:60px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-top:4px;
+  h1{font-size:72px;line-height:1.02;font-weight:800;letter-spacing:-.02em;margin-top:4px;
      background:linear-gradient(90deg,#fff 0%,#ffd9a0 40%,var(--orange) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .sub{font-size:19px;color:#b9c6e4;line-height:1.3;margin-top:0}
+  .sub{font-size:21px;color:#b9c6e4;line-height:1.3;margin-top:2px}
   .sub b{color:#fff;font-weight:700}
   .chips{display:flex;gap:10px;margin-top:4px}
   .chip{font-size:15px;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
@@ -75,8 +75,8 @@
   .lesson .b{font-size:12.5px;color:#a9b8d9;line-height:1.38}
 
   /* footer */
-  .foot{margin-top:auto;display:flex;align-items:center;gap:18px;background:linear-gradient(90deg,rgba(255,153,0,.14),rgba(34,211,238,.08));border:1px solid rgba(255,153,0,.35);border-radius:18px;padding:10px 18px}
-  .qr{width:92px;height:92px;background:#fff;border-radius:10px;padding:6px;flex:none}
+  .foot{margin-top:auto;display:flex;align-items:center;justify-content:center}
+  .qr{width:128px;height:128px;background:#fff;border-radius:14px;padding:9px;flex:none;box-shadow:0 0 0 2px rgba(255,153,0,.55),0 0 40px rgba(255,153,0,.25)}
   .qr svg{width:100%;height:100%;display:block}
   .foot .l1{font-size:13px;letter-spacing:.18em;color:var(--orange);font-weight:800}
   .foot .l2{font-family:"Cascadia Mono",Consolas,monospace;font-size:22px;font-weight:700;margin:3px 0 4px}
@@ -88,11 +88,6 @@
 <div class="canvas">
   <div class="grid"></div>
   <div class="content">
-
-    <div class="top">
-      <div class="tag">DEVOPS PORTFOLIO PROJECT</div>
-      <div class="handle">github.com/Priyasad010</div>
-    </div>
 
     <div>
       <h1>3-Tier AWS Deployment</h1>
@@ -252,11 +247,6 @@
     <div class="foot">
       <div class="qr"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h33v33H0z"/><path stroke="#0b1220" d="M0 0.5h7m3 0h1m1 0h3m2 0h5m1 0h1m2 0h7M0 1.5h1m5 0h1m2 0h3m1 0h5m4 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m3 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m5 0h3m3 0h1m1 0h1m3 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m1 0h1m1 0h1m4 0h1m1 0h2m2 0h3m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m1 0h1m1 0h1m1 0h1m2 0h2m1 0h1m1 0h1m5 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m2 0h2m2 0h1m5 0h1m2 0h1M0 8.5h1m1 0h5m2 0h2m2 0h1m1 0h3m2 0h1m5 0h5M1 9.5h3m3 0h1m1 0h1m9 0h3m1 0h1m2 0h2m1 0h4M1 10.5h1m1 0h4m2 0h2m1 0h1m2 0h1m2 0h1m5 0h2m2 0h1m1 0h2M0 11.5h4m3 0h2m3 0h1m1 0h2m5 0h2m1 0h1m3 0h3M0 12.5h1m4 0h2m1 0h2m2 0h1m2 0h1m2 0h1m2 0h1m1 0h3m2 0h2m1 0h1M2 13.5h4m1 0h3m2 0h6m2 0h1m2 0h1m2 0h1m3 0h3M2 14.5h1m2 0h2m2 0h1m1 0h1m1 0h2m3 0h2m2 0h1m2 0h2m1 0h1m2 0h1M2 15.5h4m2 0h1m3 0h1m1 0h1m1 0h1m2 0h3m3 0h3m1 0h2M0 16.5h1m1 0h1m3 0h3m2 0h3m2 0h2m1 0h2m1 0h4m1 0h2m3 0h1M0 17.5h1m12 0h1m3 0h2m1 0h1m2 0h1m2 0h2m1 0h4M6 18.5h1m2 0h2m3 0h2m1 0h1m2 0h1m1 0h1m1 0h1m2 0h2m1 0h2M1 19.5h3m1 0h1m2 0h4m1 0h1m1 0h6m4 0h1m1 0h6M1 20.5h1m1 0h6m2 0h1m1 0h4m2 0h4m1 0h2m2 0h2M0 21.5h3m2 0h1m3 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1M0 22.5h1m2 0h1m1 0h3m4 0h1m2 0h2m1 0h1m1 0h1m4 0h1m3 0h3M0 23.5h1m1 0h2m1 0h1m3 0h2m1 0h4m5 0h7m1 0h2m1 0h1M0 24.5h1m1 0h2m1 0h2m1 0h1m1 0h1m3 0h2m1 0h1m4 0h8m1 0h2M8 25.5h1m1 0h3m3 0h1m2 0h1m1 0h1m1 0h2m3 0h1m1 0h3M0 26.5h7m3 0h4m1 0h2m1 0h1m1 0h2m1 0h2m1 0h1m1 0h1m1 0h2M0 27.5h1m5 0h1m1 0h3m2 0h3m4 0h5m3 0h5M0 28.5h1m1 0h3m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h2m1 0h1m2 0h6m1 0h2M0 29.5h1m1 0h3m1 0h1m1 0h1m6 0h2m3 0h1m1 0h4m2 0h3m1 0h1M0 30.5h1m1 0h3m1 0h1m1 0h1m1 0h1m1 0h2m3 0h3m2 0h1m3 0h2m2 0h1M0 31.5h1m5 0h1m2 0h2m1 0h3m1 0h1m2 0h4m5 0h3M0 32.5h7m1 0h2m2 0h3m2 0h1m1 0h1m2 0h6m3 0h1"/></svg>
 </div>
-      <div>
-        <div class="l1">SOURCE CODE · TERRAFORM · WORKFLOWS</div>
-        <div class="l2">github.com/Priyasad010/stratastack-aws</div>
-        <div class="l3">Next up: <b>GitHub OIDC</b> · <b>HTTPS with ACM</b> · <b>Secrets Manager</b></div>
-      </div>
     </div>
 
   </div>
