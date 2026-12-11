@@ -2,6 +2,8 @@
 
 A Node.js + PostgreSQL application on AWS, provisioned with Terraform and deployed by GitHub Actions. It is designed to stay inside the AWS Free Tier (no NAT Gateway) while keeping the database isolated.
 
+![StrataStack project overview](docs/images/infographic.png)
+
 ## Architecture
 
 ```

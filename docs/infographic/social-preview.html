@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StrataStack social preview</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1280px;height:640px;background:#070b16;color:#e8eefc;font-family:"Segoe UI",system-ui,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .c{position:relative;width:1280px;height:640px;overflow:hidden;padding:56px 72px;
+     background:
+       radial-gradient(900px 500px at 90% -10%, rgba(255,153,0,.22), transparent 60%),
+       radial-gradient(800px 500px at -5% 105%, rgba(34,211,238,.14), transparent 60%),
+       radial-gradient(700px 500px at 105% 110%, rgba(167,139,250,.16), transparent 60%), #070b16}
+  .g{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:40px 40px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.9),rgba(0,0,0,.15))}
+  .in{position:relative;height:100%;display:flex;flex-direction:column}
+  .tag{align-self:flex-start;font-size:15px;letter-spacing:.2em;font-weight:800;color:#ff9900;background:rgba(255,153,0,.1);border:1px solid rgba(255,153,0,.4);padding:8px 16px;border-radius:999px}
+  h1{font-size:92px;line-height:1;font-weight:800;letter-spacing:-.025em;margin-top:22px;background:linear-gradient(90deg,#fff 0%,#ffd9a0 45%,#ff9900 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:30px;color:#b9c6e4;margin-top:14px;font-weight:500}
+  .sub b{color:#fff;font-weight:700}
+  .tiers{display:flex;align-items:center;gap:16px;margin-top:auto}
+  .t{flex:1;border-radius:16px;padding:16px 20px;border:2px solid}
+  .t small{display:block;font-size:13px;letter-spacing:.16em;font-weight:800;margin-bottom:4px}
+  .t b{font-size:24px;font-weight:800;display:block}
+  .t span{font-size:15px;opacity:.85}
+  .t1{border-color:#ff9900;background:rgba(255,153,0,.12);color:#ffd9a0} .t1 small{color:#ff9900}
+  .t2{border-color:#22d3ee;background:rgba(34,211,238,.10);color:#bff3fb} .t2 small{color:#22d3ee}
+  .t3{border-color:#a78bfa;background:rgba(167,139,250,.12);color:#e2d8ff} .t3 small{color:#a78bfa}
+  .ar{font-size:30px;color:#8fa0c4;font-weight:800}
+  .meta{display:flex;justify-content:space-between;align-items:center;margin-top:22px}
+  .chips{display:flex;gap:10px}
+  .chip{font-size:17px;font-weight:700;padding:8px 14px;border-radius:10px;border:1px solid #1f2c47;background:rgba(255,255,255,.04)}
+  .url{font-family:"Cascadia Mono",Consolas,monospace;font-size:20px;color:#8fa0c4;font-weight:600}
+</style>
+</head>
+<body>
+<div class="c"><div class="g"></div>
+  <div class="in">
+    <div class="tag">DEVOPS PORTFOLIO PROJECT</div>
+    <h1>StrataStack</h1>
+    <div class="sub">Automated <b>3-tier AWS</b> deployment with <b>Terraform</b> &amp; <b>GitHub Actions</b></div>
+    <div class="tiers">
+      <div class="t t1"><small>TIER 1</small><b>Load Balancer</b><span>ALB · HTTP :80</span></div>
+      <div class="ar">→</div>
+      <div class="t t2"><small>TIER 2</small><b>EC2 Auto Scaling</b><span>Node.js + PM2 · :3000</span></div>
+      <div class="ar">→</div>
+      <div class="t t3"><small>TIER 3</small><b>RDS PostgreSQL</b><span>private subnets</span></div>
+    </div>
+    <div class="meta">
+      <div class="chips"><div class="chip" style="color:#ff9900">Free-Tier sized</div><div class="chip" style="color:#22d3ee">Zero-downtime deploys</div><div class="chip" style="color:#34d399">100% IaC</div></div>
+      <div class="url">Priyasad010/stratastack-aws</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
