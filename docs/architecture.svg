@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 780" width="1100" height="780" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474f"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="780" fill="#ffffff"/>
+
+  <text x="550" y="32" text-anchor="middle" font-size="22" font-weight="700" fill="#0f1b2d">StrataStack: 3-Tier AWS Architecture (eu-north-1)</text>
+
+  <!-- Users -->
+  <rect x="470" y="50" width="160" height="46" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.5"/>
+  <text x="550" y="78" text-anchor="middle" font-size="15" font-weight="600" fill="#263238">Users / Internet</text>
+  <line x1="550" y1="96" x2="550" y2="134" stroke="#37474f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="562" y="120" font-size="12" fill="#37474f">HTTP :80</text>
+
+  <!-- IGW -->
+  <rect x="460" y="136" width="180" height="40" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="550" y="162" text-anchor="middle" font-size="14" font-weight="600" fill="#1b5e20">Internet Gateway</text>
+
+  <!-- VPC -->
+  <rect x="40" y="196" width="1020" height="540" rx="10" fill="#fafffa" stroke="#2e7d32" stroke-width="2"/>
+  <text x="58" y="220" font-size="15" font-weight="700" fill="#1b5e20">VPC 10.0.0.0/16</text>
+
+  <!-- AZ A / B -->
+  <rect x="64" y="236" width="474" height="468" rx="8" fill="none" stroke="#78909c" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="80" y="256" font-size="13" font-weight="600" fill="#546e7a">Availability Zone A (eu-north-1a)</text>
+  <rect x="562" y="236" width="474" height="468" rx="8" fill="none" stroke="#78909c" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="578" y="256" font-size="13" font-weight="600" fill="#546e7a">Availability Zone B (eu-north-1b)</text>
+
+  <!-- Public subnets -->
+  <rect x="84" y="268" width="434" height="214" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="98" y="288" font-size="13" font-weight="600" fill="#2e7d32">Public subnet 10.0.1.0/24</text>
+  <rect x="582" y="268" width="434" height="214" rx="8" fill="#e8f5e9" stroke="#43a047" stroke-width="1.5"/>
+  <text x="596" y="288" font-size="13" font-weight="600" fill="#2e7d32">Public subnet 10.0.2.0/24</text>
+
+  <!-- ALB spanning both public subnets -->
+  <rect x="280" y="298" width="540" height="52" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="2"/>
+  <text x="550" y="320" text-anchor="middle" font-size="15" font-weight="700" fill="#e65100">Application Load Balancer</text>
+  <text x="550" y="338" text-anchor="middle" font-size="12" fill="#6d4c41">Listener :80 → target group :3000 · health check /health · [alb_sg: 80 from 0.0.0.0/0]</text>
+
+  <!-- IGW to ALB -->
+  <line x1="550" y1="176" x2="550" y2="296" stroke="#37474f" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- ASG outline -->
+  <rect x="104" y="366" width="892" height="104" rx="8" fill="none" stroke="#1565c0" stroke-width="1.5" stroke-dasharray="7 4"/>
+  <text x="984" y="383" text-anchor="end" font-size="12" font-weight="600" fill="#1565c0">Auto Scaling Group (min 1 / desired 1 / max 2) · [app_sg: 3000 from alb_sg only]</text>
+
+  <!-- EC2 A (running) -->
+  <rect x="140" y="392" width="330" height="62" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+  <text x="305" y="415" text-anchor="middle" font-size="14" font-weight="700" fill="#0d47a1">EC2 t3.micro (running)</text>
+  <text x="305" y="434" text-anchor="middle" font-size="12" fill="#37474f">Amazon Linux 2023 · Node.js 20 + PM2 · :3000</text>
+
+  <!-- EC2 B (scale-out) -->
+  <rect x="632" y="392" width="330" height="62" rx="8" fill="#f5f9ff" stroke="#90caf9" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="797" y="415" text-anchor="middle" font-size="14" font-weight="600" fill="#5c8dbf">EC2 (scale-out / instance refresh)</text>
+  <text x="797" y="434" text-anchor="middle" font-size="12" fill="#7a95b3">launched on demand, max 2 instances</text>
+
+  <!-- ALB to EC2 -->
+  <line x1="400" y1="350" x2="320" y2="390" stroke="#37474f" stroke-width="2" marker-end="url(#arrow)"/>
+  <line x1="700" y1="350" x2="780" y2="390" stroke="#90a4ae" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="408" y="372" font-size="12" fill="#37474f">:3000</text>
+
+  <!-- Private subnets -->
+  <rect x="84" y="506" width="434" height="172" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="98" y="526" font-size="13" font-weight="600" fill="#3949ab">Private DB subnet 10.0.11.0/24 (no route to the internet)</text>
+  <rect x="582" y="506" width="434" height="172" rx="8" fill="#e8eaf6" stroke="#5c6bc0" stroke-width="1.5"/>
+  <text x="596" y="526" font-size="13" font-weight="600" fill="#3949ab">Private DB subnet 10.0.12.0/24 (DB subnet group)</text>
+
+  <!-- RDS -->
+  <rect x="140" y="552" width="330" height="86" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/>
+  <text x="305" y="578" text-anchor="middle" font-size="14" font-weight="700" fill="#4527a0">RDS PostgreSQL 16 (db.t3.micro)</text>
+  <text x="305" y="598" text-anchor="middle" font-size="12" fill="#37474f">20 GB gp2 · encrypted · publicly_accessible = false</text>
+  <text x="305" y="617" text-anchor="middle" font-size="12" fill="#37474f">[db_sg: 5432 from app_sg only]</text>
+
+  <!-- EC2 to RDS -->
+  <line x1="305" y1="454" x2="305" y2="550" stroke="#37474f" stroke-width="2" marker-end="url(#arrow)"/>
+  <text x="318" y="506" font-size="12" fill="#37474f">:5432</text>
+
+  <!-- Note -->
+  <text x="550" y="722" text-anchor="middle" font-size="12.5" fill="#37474f">Security group chain: internet → alb_sg → app_sg (3000) → db_sg (5432) · No NAT Gateway (cost saving) · Instances managed via SSM, no SSH keys</text>
+</svg>
